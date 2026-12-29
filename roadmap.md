@@ -4,5 +4,6 @@
 - [x] Verify typecheck and all 17 tests.
 - [x] Verify all routes and main shopping controls on desktop and phone; repair footer and product layout.
 - [x] Restore flying-book animation using all 25 uploaded covers, retaining original duplicate versions.
-- [x] Show the uploaded editions on the home shelf, cover band, and Fresh Readers gallery with enquiries.
+- [x] Show the uploaded editions in the cover band and Fresh Readers gallery with enquiries.
+- [x] Restore the eight original schoolbook covers on the slow-network shelf and remove the flying-book purchase overlay.
 - [ ] Replace unavailable third-party cover images — waiting for accessible, owned image files.

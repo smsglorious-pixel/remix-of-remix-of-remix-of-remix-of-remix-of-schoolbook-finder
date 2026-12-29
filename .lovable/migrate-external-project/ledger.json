@@ -16,7 +16,7 @@
   {
     "capability": "Media and brand assets",
     "source": "public/site-assets and src/assets",
-    "outcome": "All 25 uploaded editions use this project\u2019s CDN assets on the home shelf, cover band and enquiry gallery. The 8x5 flying-book atlas is restored with those covers. Original Minions and Ne Zha artwork retained. Unrelated third-party catalogue covers may still return 403.",
+    "outcome": "All 25 uploaded editions use this project\u2019s CDN assets in the cover band and enquiry gallery. The 8x5 flying-book atlas is restored with those covers. The slow-network shelf retains its eight original schoolbook covers, and the purchase overlay no longer obscures the flying-book thumbnails. Original Minions and Ne Zha artwork retained. Unrelated third-party catalogue covers may still return 403.",
     "status": "partial",
     "next_action": "Supply matching owned images for unrelated third-party catalogue editions returning 403."
   },
