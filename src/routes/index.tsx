@@ -50,12 +50,6 @@ function Index() {
       <main id="main">
         <BookshopHero />
         <ImportedSectionWhichClassAreYou />
-        <section className="in quick-searches mx-auto max-w-[1320px]" aria-labelledby="quick-search-title">
-          <h2 id="quick-search-title">Quick searches</h2>
-          <div className="quick-search-links">
-            {["MK", "Kobta", "Past papers", "Luganda", "Atlas", "Dictionary"].map(q => <Link key={q} to="/shop" search={{ q, page: 1 }}>{q}</Link>)}
-          </div>
-        </section>
         <ImportedSectionWalkTheShelves />
         <div ref={coversRef} data-testid="book-cover-band" className="dr bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
           <div className="gap-[18px] w-max" id="d0" data-cover-row="">
@@ -185,7 +179,7 @@ const shelfBooks = [
 
 function BookshopHero() {
   const [openBook, setOpenBook] = useState<string | null>(null);
-  const { heroRef, flightRef, active, paused, togglePaused } = useBookFlight();
+  const { heroRef, flightRef, active, paused } = useBookFlight();
   return (
     <>
     <style>{flightCSS}</style>
@@ -204,10 +198,6 @@ function BookshopHero() {
     </section>
     <section ref={flightRef} id="fl3" data-paused={paused} className={active ? "fl3 go3" : "fl3"} aria-label="The shop in one book">
       <div className="fp">
-        <div className="flight-tools">
-          <a href="#class">Browse now ↓</a>
-          <button type="button" onClick={togglePaused} aria-pressed={paused}>{paused ? "Resume animation" : "Pause animation"}</button>
-        </div>
         <div className="fc fc1" id="fc1"><div className="in mx-auto max-w-[1320px] text-center"><ImportedHeroHeading flying /></div></div>
         <canvas aria-hidden="true" />
         <div className="fc fc2"><h2>and the whole shop flies out</h2></div>
