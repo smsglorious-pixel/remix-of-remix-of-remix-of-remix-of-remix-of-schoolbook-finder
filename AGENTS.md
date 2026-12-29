@@ -32,3 +32,6 @@ use the editor.
 ## Source import architecture
 - Preserve the imported page markup in its TanStack route files and the public catalogue shards outside server code; this maintains the source experience without loading the catalogue into server memory.
 - Keep target framework versions and platform runtime files; unused source platform integration scaffolding is not an application dependency.
+
+## Imported book animation
+- The imported book animation uses three.js and the `3d-game` skill; read that skill before rendering or performance changes, because subtle texture and GPU issues need its checks.

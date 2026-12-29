@@ -5,7 +5,8 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
 import flightCSS from "../styles/imported-flight.css?raw";
-import atlas from "../assets/winners-book-cover-atlas.asset.json";
+import atlas from "../assets/readers-cover-atlas.webp.asset.json";
+import { readerCovers, readerEnquiry } from "../lib/reader-covers";
 import { canRunBookFlight } from "../lib/book-flight";
 import catalogueManifest from "../../public/catalogue-data/manifest.json";
 
@@ -97,56 +98,27 @@ function Index() {
         <ImportedSectionWINNERSstartHere />
         <ImportedSectionWhichClassAreYou />
         <ImportedSectionWalkTheShelves />
-        <div ref={coversRef} data-testid="book-cover-band" className="dr bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
+        <div ref={coversRef} data-testid="book-cover-band" className="dr bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
           <div className="gap-[18px] w-max will-change-transform" id="d0">
-            <img src="/site-assets/72f6cceebcdadfa4.avif" alt="" loading="lazy" width="170" height="213" />
-            <img src="/site-assets/7cfce2a3821779d2.avif" alt="" loading="lazy" width="170" height="209" />
-            <img src="/site-assets/d71e7445d91457b1.avif" alt="" loading="lazy" width="139" height="220" />
-            <img src="/site-assets/56c2da79add718a2.avif" alt="" loading="lazy" width="170" height="214" />
-            <img src="/site-assets/dc4750b06c0f89d6.avif" alt="" loading="lazy" width="149" height="220" />
-            <img src="/site-assets/8cf2337806c5f719.avif" alt="" loading="lazy" width="148" height="220" />
-            <img src="/site-assets/99dc444e77584f2a.avif" alt="" loading="lazy" width="170" height="127" />
-            <img src="/site-assets/0e25b0447d7ded25.avif" alt="" loading="lazy" width="170" height="214" />
-            <img src="/site-assets/40b67b3cb3cb5a6c.avif" alt="" loading="lazy" width="154" height="220" />
-            <img src="/site-assets/634a53f429c050fe.avif" alt="" loading="lazy" width="170" height="127" />
-            <img src="/site-assets/e1c1226882595175.avif" alt="" loading="lazy" width="153" height="220" />
-            <img src="/site-assets/de07a9aa3d14256f.avif" alt="" loading="lazy" width="170" height="127" />
-            <img src="/site-assets/d241cf2135d92833.avif" alt="" loading="lazy" width="169" height="220" />
-            <img src="/site-assets/daf2a03e9af51731.avif" alt="" loading="lazy" width="161" height="220" />
-            <img src="/site-assets/dc6b9430ef6312ff.avif" alt="" loading="lazy" width="170" height="209" />
-            <img src="/site-assets/941df58061c2e1ae.avif" alt="" loading="lazy" width="161" height="220" />
-            <img src="/site-assets/ecd495b43b9ba9e1.avif" alt="" loading="lazy" width="159" height="220" />
-            <img src="/site-assets/d081bde7b52ccc0d.avif" alt="" loading="lazy" width="147" height="220" />
-            <img src="/site-assets/b82759fed04fabbd.avif" alt="" loading="lazy" width="155" height="219" />
-            <img src="/site-assets/72f6cceebcdadfa4.avif" alt="" loading="lazy" width="170" height="213" />
-            <img src="/site-assets/e1e66160ab071838.avif" alt="" loading="lazy" width="165" height="220" />
-            <img src="/site-assets/561cd8d0f67128b3.avif" alt="" loading="lazy" width="142" height="220" />
+            {readerCovers.map(book => <img key={book.slug} src={book.url} alt="" loading="lazy" width="160" height="220" style={{ objectFit: "contain" }} />)}
           </div>
           <div className="gap-[18px] ml-[-1000px] w-max will-change-transform" id="d1">
-            <img src="/site-assets/758d6553fd35045f.avif" alt="" loading="lazy" width="142" height="220" />
-            <img src="/site-assets/c57d6b6e0d52dcb5.avif" alt="" loading="lazy" width="170" height="127" />
-            <img src="/site-assets/6593c6fa656e3993.avif" alt="" loading="lazy" width="138" height="220" />
-            <img src="/site-assets/16ccd587e7599d4a.avif" alt="" loading="lazy" width="142" height="220" />
-            <img src="/site-assets/183d1c75cd95cc75.avif" alt="" loading="lazy" width="154" height="220" />
-            <img src="/site-assets/3b05e8b0d2c7b0a6.avif" alt="" loading="lazy" width="132" height="220" />
-            <img src="/site-assets/c03c463e9f0efee6.avif" alt="" loading="lazy" width="161" height="220" />
-            <img src="/site-assets/0d77685ab554e534.avif" alt="" loading="lazy" width="148" height="220" />
-            <img src="/site-assets/fca01298263f40e7.avif" alt="" loading="lazy" width="157" height="220" />
-            <img src="/site-assets/1fd171fabf247c4b.avif" alt="" loading="lazy" width="141" height="220" />
-            <img src="/site-assets/73fc258e61ccfc9f.avif" alt="" loading="lazy" width="170" height="214" />
-            <img src="/site-assets/e26ac08790a999a2.avif" alt="" loading="lazy" width="170" height="214" />
-            <img src="/site-assets/8884ecb357257074.avif" alt="" loading="lazy" width="155" height="220" />
-            <img src="/site-assets/f79389c5204ff75a.avif" alt="" loading="lazy" width="141" height="220" />
-            <img src="/site-assets/1873af6995c811f3.avif" alt="" loading="lazy" width="170" height="213" />
-            <img src="/site-assets/2091646905d22500.avif" alt="" loading="lazy" width="149" height="220" />
-            <img src="/site-assets/49077757ffffd3cd.avif" alt="" loading="lazy" width="166" height="220" />
-            <img src="/site-assets/2c6c4fb4ddbec63d.avif" alt="" loading="lazy" width="170" height="170" />
-            <img src="/site-assets/22417b95dc7f0e0a.avif" alt="" loading="lazy" width="160" height="220" />
-            <img src="/site-assets/6593c6fa656e3993.avif" alt="" loading="lazy" width="138" height="220" />
-            <img src="/site-assets/638d3e6fe5ef3c11.avif" alt="" loading="lazy" width="170" height="127" />
-            <img src="/site-assets/b82759fed04fabbd.avif" alt="" loading="lazy" width="155" height="219" />
+            {[...readerCovers].reverse().map(book => <img key={book.slug} src={book.url} alt="" loading="lazy" width="160" height="220" style={{ objectFit: "contain" }} />)}
           </div>
         </div>
+        <section id="fresh-readers" className="sec in mx-auto max-w-[1320px]" aria-labelledby="reader-heading">
+          <h2 id="reader-heading">Fresh Readers</h2>
+          <p>Explore all 25 book covers. Ask us to confirm the price and availability of your chosen edition.</p>
+          <div data-testid="reader-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: "24px" }}>
+            {readerCovers.map(book => <article key={book.slug} id={`reader-${book.slug}`} style={{ minWidth: 0, scrollMarginTop: "180px" }}>
+              <a href={readerEnquiry(book.title)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${book.title}`}>
+                <img src={book.url} alt={`${book.title} book cover`} width={book.width} height={book.height} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "8 / 11", objectFit: "contain", background: "var(--n)", borderRadius: "8px" }} />
+              </a>
+              <h3 style={{ fontSize: "18px", margin: "12px 0 8px" }}>{book.title}</h3>
+              <a href={readerEnquiry(book.title)} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600 }}>Ask about this book →</a>
+            </article>)}
+          </div>
+        </section>
         <ImportedSectionFromNewTaxiPark />
         <section className="sec in mx-auto max-w-[1320px]">
           <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between">
@@ -264,7 +236,7 @@ function ImportedSectionWINNERSstartHere() {
         const wallPath = "/animations/winners-wall.js";
         const [renderer, wall] = await Promise.all([import(/* @vite-ignore */ flightPath), import(/* @vite-ignore */ wallPath)]);
         if (cancelled) return;
-        const scene = await renderer.flight(section, wall.default, atlas.url);
+        const scene = await renderer.flight(section, readerCovers.length ? Array.from({ length: 40 }, (_, i) => { const book = readerCovers[i % readerCovers.length]!; return [book.slug, book.title]; }) : wall.default, atlas.url);
         if (cancelled) { scene.dispose(); return; }
         controller.current = scene;
         // Do not jump back to the top if someone starts browsing before loading finishes.
@@ -293,46 +265,11 @@ function ImportedSectionWINNERSstartHere() {
       <div className="in mx-auto max-w-[1320px] text-center">
         <ImportedHeroHeading flying={false} />
         <div className="items-end gap-[clamp(12px,1.9vw,26px)] justify-center [perspective:1500px]" id="shelf">
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open'} onClick={() => setOpenBook(open => open === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open' ? null : 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open')} aria-label="MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Junior Literacy Pupil’s Book 1<b className="text-[15px] mt-auto">UGX 18,500</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/d246214720b11914.avif\")" }} />
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Primary English Pupil’s Book 5, UGX 24,500. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Primary English Pupil’s Book 5, UGX 24,500. Open'} onClick={() => setOpenBook(open => open === 'MK Primary English Pupil’s Book 5, UGX 24,500. Open' ? null : 'MK Primary English Pupil’s Book 5, UGX 24,500. Open')} aria-label="MK Primary English Pupil’s Book 5, UGX 24,500. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Primary English Pupil’s Book 5<b className="text-[15px] mt-auto">UGX 24,500</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/a02068bb7d7bb7d9.avif\")" }} />
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open'} onClick={() => setOpenBook(open => open === 'Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open' ? null : 'Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open')} aria-label="Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Cambridge Advanced Learner’s Dictionary<b className="text-[15px] mt-auto">UGX 65,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/80aafe8009c9f83f.avif\")" }} />
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'Kobta junior workbook english - P2, UGX 16,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'Kobta junior workbook english - P2, UGX 16,000. Open'} onClick={() => setOpenBook(open => open === 'Kobta junior workbook english - P2, UGX 16,000. Open' ? null : 'Kobta junior workbook english - P2, UGX 16,000. Open')} aria-label="Kobta junior workbook english - P2, UGX 16,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Kobta junior workbook english - P2<b className="text-[15px] mt-auto">UGX 16,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/abb9fa0ff082d47c.avif\")" }} />
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'Longman Active Study Dictionary, UGX 55,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'Longman Active Study Dictionary, UGX 55,000. Open'} onClick={() => setOpenBook(open => open === 'Longman Active Study Dictionary, UGX 55,000. Open' ? null : 'Longman Active Study Dictionary, UGX 55,000. Open')} aria-label="Longman Active Study Dictionary, UGX 55,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Longman Active Study Dictionary<b className="text-[15px] mt-auto">UGX 55,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/0d9b0dbc6c7b0f4d.avif\")" }} />
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open'} onClick={() => setOpenBook(open => open === 'MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open' ? null : 'MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open')} aria-label="MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Integrated Primary Science Pupil’s Book 4<b className="text-[15px] mt-auto">UGX 27,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/f54a2006990c868c.avif\")" }} />
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open'} onClick={() => setOpenBook(open => open === 'Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open' ? null : 'Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open')} aria-label="Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Longhorn Integrated Science Pupil’s Book 6<b className="text-[15px] mt-auto">UGX 25,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/93648d45a78c21fa.avif\")" }} />
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open'} onClick={() => setOpenBook(open => open === 'MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open' ? null : 'MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open')} aria-label="MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Primary Mathematics Pupil’s Book 6 (Competence Based)<b className="text-[15px] mt-auto">UGX 27,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/9560e6cdddff8e02.avif\")" }} />
-          </button>
+          {readerCovers.slice(0, 7).map(book => <button key={book.slug} className={"bk aspect-[0.74/1] flex-none relative" + (openBook === book.slug ? " open" : "")} type="button" aria-expanded={openBook === book.slug} onClick={() => setOpenBook(open => open === book.slug ? null : book.slug)} aria-label={`${book.title}. Open`}>
+            <span className="pg bg-white flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">{book.title}<b className="text-[15px] mt-auto">Fresh Readers</b></span>
+            <span className="sp bg-(--v) w-[26px]" />
+            <span className="cvr"><img src={book.url} alt="" width={book.width} height={book.height} fetchPriority={book.slug === "the-bfg" ? "high" : "auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
+          </button>)}
         </div>
       </div>
       <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) [box-shadow:rgb(122,114,240)_0px_-6px_inset] h-[26px] relative z-1" />
