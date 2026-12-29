@@ -7,3 +7,8 @@
 - [x] Show the uploaded editions in the cover band and Fresh Readers gallery with enquiries.
 - [x] Restore the eight original schoolbook covers on the slow-network shelf and remove the flying-book purchase overlay.
 - [ ] Replace unavailable third-party cover images — waiting for accessible, owned image files.
+
+# Current changes
+
+- [x] Move Fresh Readers from the homepage into Stories and novels.
+- [x] Rename navigation links to O' Level and A' Level and verify both layouts.

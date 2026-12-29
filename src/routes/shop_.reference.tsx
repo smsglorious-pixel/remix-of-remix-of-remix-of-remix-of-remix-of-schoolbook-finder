@@ -42,8 +42,8 @@ function Index() {
           <div className="in gap-[4px] mx-auto max-w-[1320px] overflow-x-auto px-(--in) [scrollbar-width:none]">
             <Link className="flex-none font-medium" to="/shop/nursery" search={{ page: 1 }}>Nursery</Link>
             <Link className="flex-none font-medium" to="/shop/primary" search={{ page: 1 }}>Primary</Link>
-            <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>Secondary, O level</Link>
-            <Link className="flex-none font-medium" to="/shop/alevel" search={{ page: 1 }}>A level</Link>
+            <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>O' Level</Link>
+            <Link className="flex-none font-medium" to="/shop/alevel" search={{ page: 1 }}>A' Level</Link>
             <Link className="flex-none font-medium" to="/shop/university" search={{ page: 1 }}>University and law</Link>
             <Link className="flex-none font-medium" to="/shop/stories" search={{ page: 1 }}>Stories and novels</Link>
             <Link className="flex-none font-medium" to="/shop/reference" search={{ page: 1 }} aria-current="page">Dictionaries and atlases</Link>

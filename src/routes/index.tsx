@@ -6,7 +6,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
 import flightCSS from "../styles/imported-flight.css?raw";
 import atlas from "../assets/readers-cover-atlas.webp.asset.json";
-import { readerCovers, readerEnquiry } from "../lib/reader-covers";
+import { readerCovers } from "../lib/reader-covers";
 import { canRunBookFlight } from "../lib/book-flight";
 import catalogueManifest from "../../public/catalogue-data/manifest.json";
 
@@ -83,8 +83,8 @@ function Index() {
           <div className="in gap-[4px] mx-auto max-w-[1320px] overflow-x-auto [scrollbar-width:none]">
             <Link className="flex-none font-medium" to="/shop/nursery" search={{ page: 1 }}>Nursery</Link>
             <Link className="flex-none font-medium" to="/shop/primary" search={{ page: 1 }}>Primary</Link>
-            <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>Secondary, O level</Link>
-            <Link className="flex-none font-medium" to="/shop/alevel" search={{ page: 1 }}>A level</Link>
+            <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>O' Level</Link>
+            <Link className="flex-none font-medium" to="/shop/alevel" search={{ page: 1 }}>A' Level</Link>
             <Link className="flex-none font-medium" to="/shop/university" search={{ page: 1 }}>University and law</Link>
             <Link className="flex-none font-medium" to="/shop/stories" search={{ page: 1 }}>Stories and novels</Link>
             <Link className="flex-none font-medium" to="/shop/reference" search={{ page: 1 }}>Dictionaries and atlases</Link>
@@ -106,19 +106,6 @@ function Index() {
             {[...readerCovers].reverse().map(book => <img key={book.slug} src={book.url} alt="" loading="lazy" width="160" height="220" style={{ objectFit: "contain" }} />)}
           </div>
         </div>
-        <section id="fresh-readers" className="sec in mx-auto max-w-[1320px]" aria-labelledby="reader-heading">
-          <h2 id="reader-heading">Fresh Readers</h2>
-          <p>Explore all 25 book covers. Ask us to confirm the price and availability of your chosen edition.</p>
-          <div data-testid="reader-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: "24px" }}>
-            {readerCovers.map(book => <article key={book.slug} id={`reader-${book.slug}`} style={{ minWidth: 0, scrollMarginTop: "180px" }}>
-              <a href={readerEnquiry(book.title)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${book.title}`}>
-                <img src={book.url} alt={`${book.title} book cover`} width={book.width} height={book.height} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "8 / 11", objectFit: "contain", background: "var(--n)", borderRadius: "8px" }} />
-              </a>
-              <h3 style={{ fontSize: "18px", margin: "12px 0 8px" }}>{book.title}</h3>
-              <a href={readerEnquiry(book.title)} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600 }}>Ask about this book →</a>
-            </article>)}
-          </div>
-        </section>
         <ImportedSectionFromNewTaxiPark />
         <section className="sec in mx-auto max-w-[1320px]">
           <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between">
@@ -349,8 +336,8 @@ function ImportedSectionWhichClassAreYou() {
       <div className="lk flex-wrap font-medium gap-y-[8px] gap-x-[24px] mt-[18px]">
         <Link to="/shop/nursery" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#FFC629" } as CSSProperties} />Nursery</Link>
         <Link to="/shop/primary" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#5148E0" } as CSSProperties} />Primary</Link>
-        <Link to="/shop/secondary" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#E3173E" } as CSSProperties} />Secondary, O level</Link>
-        <Link to="/shop/alevel" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#0B1F4B" } as CSSProperties} />A level</Link>
+        <Link to="/shop/secondary" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#E3173E" } as CSSProperties} />O' Level</Link>
+        <Link to="/shop/alevel" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#0B1F4B" } as CSSProperties} />A' Level</Link>
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import { bookPrice } from "../lib/catalogue-shards";
 import type { CSSProperties } from "react";
 import { Suspense } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { readerCovers, readerEnquiry } from "../lib/reader-covers";
 import capturedCSS from "../styles/pages/shop.stories.css?raw";
 
 export const Route = createFileRoute("/shop_/stories")({
@@ -42,8 +43,8 @@ function Index() {
           <div className="in gap-[4px] mx-auto max-w-[1320px] overflow-x-auto px-(--in) [scrollbar-width:none]">
             <Link className="flex-none font-medium" to="/shop/nursery" search={{ page: 1 }}>Nursery</Link>
             <Link className="flex-none font-medium" to="/shop/primary" search={{ page: 1 }}>Primary</Link>
-            <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>Secondary, O level</Link>
-            <Link className="flex-none font-medium" to="/shop/alevel" search={{ page: 1 }}>A level</Link>
+            <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>O' Level</Link>
+            <Link className="flex-none font-medium" to="/shop/alevel" search={{ page: 1 }}>A' Level</Link>
             <Link className="flex-none font-medium" to="/shop/university" search={{ page: 1 }}>University and law</Link>
             <Link className="flex-none font-medium" to="/shop/stories" search={{ page: 1 }} aria-current="page">Stories and novels</Link>
             <Link className="flex-none font-medium" to="/shop/reference" search={{ page: 1 }}>Dictionaries and atlases</Link>
@@ -55,6 +56,19 @@ function Index() {
       </header>
       <main id="main"><ImportedSectionStoriesAndNovels />
         <div className="in mx-auto max-w-[1320px] px-(--in)">
+        <section id="fresh-readers" className="py-[40px]" aria-labelledby="reader-heading">
+          <h2 id="reader-heading">Fresh Readers</h2>
+          <p>Explore all 25 book covers. Ask us to confirm the price and availability of your chosen edition.</p>
+          <div data-testid="reader-gallery" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: "24px" }}>
+            {readerCovers.map(book => <article key={book.slug} id={`reader-${book.slug}`} style={{ minWidth: 0, scrollMarginTop: "180px" }}>
+              <a href={readerEnquiry(book.title)} target="_blank" rel="noopener noreferrer" aria-label={`Enquire about ${book.title}`}>
+                <img src={book.url} alt={`${book.title} book cover`} width={book.width} height={book.height} loading="lazy" style={{ width: "100%", height: "auto", aspectRatio: "8 / 11", objectFit: "contain", background: "var(--n)", borderRadius: "8px" }} />
+              </a>
+              <h3 style={{ fontSize: "18px", margin: "12px 0 8px" }}>{book.title}</h3>
+              <a href={readerEnquiry(book.title)} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600 }}>Ask about this book →</a>
+            </article>)}
+          </div>
+        </section>
           <div className="ct items-center flex-wrap font-semibold gap-[12px] justify-between mb-[26px]">
             <Suspense fallback={<span role="status">Loading books…</span>}>
               <CatalogTotal />
