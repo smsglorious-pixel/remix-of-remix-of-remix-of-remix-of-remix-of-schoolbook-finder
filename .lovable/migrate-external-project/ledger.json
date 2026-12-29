@@ -16,9 +16,9 @@
   {
     "capability": "Media and brand assets",
     "source": "public/site-assets and src/assets",
-    "outcome": "Bundled brand, local images, and fonts imported. Regular shelf works. Cross-project animation texture returns 404; some ugandabookshop.com covers return 403.",
+    "outcome": "All 25 uploaded editions use this project\u2019s CDN assets on the home shelf, cover band and enquiry gallery. The 8x5 flying-book atlas is restored with those covers. Original Minions and Ne Zha artwork retained. Unrelated third-party catalogue covers may still return 403.",
     "status": "partial",
-    "next_action": "Upload original winners-book-cover-atlas.webp for 3D motion; supply owned cover images for third-party URLs returning 403."
+    "next_action": "Supply matching owned images for unrelated third-party catalogue editions returning 403."
   },
   {
     "capability": "Database and auth",
