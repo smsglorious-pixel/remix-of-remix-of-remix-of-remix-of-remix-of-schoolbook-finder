@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "7d71bd32-f44e-49b7-97e1-cbbecccf3482",
-  "project_id": "0f9541bf-5b2a-43ce-813d-fca29b738a27",
-  "url": "/__l5e/assets-v1/7d71bd32-f44e-49b7-97e1-cbbecccf3482/readers-the-bfg.jpg",
-  "r2_key": "a/v1/0f9541bf-5b2a-43ce-813d-fca29b738a27/7d71bd32-f44e-49b7-97e1-cbbecccf3482/readers-the-bfg.jpg",
-  "original_filename": "readers-the-bfg.jpg",
-  "size": 1081466,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-29T03:16:37Z"
+  "created_at": "2026-12-29T03:16:37Z",
+  "original_filename": "readers-the-bfg.jpg",
+  "project_id": "375660fa-1f77-40ca-867c-584d584ad868",
+  "r2_key": "a/v1/375660fa-1f77-40ca-867c-584d584ad868/7d71bd32-f44e-49b7-97e1-cbbecccf3482/readers-the-bfg.jpg",
+  "size": 1081466,
+  "url": "/__l5e/assets-v1/7d71bd32-f44e-49b7-97e1-cbbecccf3482/readers-the-bfg.jpg",
+  "version": 1
 }

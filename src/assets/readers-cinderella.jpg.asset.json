@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "738d7dac-cb7c-4bf1-9664-64450270f946",
-  "project_id": "0f9541bf-5b2a-43ce-813d-fca29b738a27",
-  "url": "/__l5e/assets-v1/738d7dac-cb7c-4bf1-9664-64450270f946/readers-cinderella.jpg",
-  "r2_key": "a/v1/0f9541bf-5b2a-43ce-813d-fca29b738a27/738d7dac-cb7c-4bf1-9664-64450270f946/readers-cinderella.jpg",
-  "original_filename": "readers-cinderella.jpg",
-  "size": 1527532,
   "content_type": "image/jpeg",
-  "created_at": "2026-12-29T03:16:37Z"
+  "created_at": "2026-12-29T03:16:37Z",
+  "original_filename": "readers-cinderella.jpg",
+  "project_id": "375660fa-1f77-40ca-867c-584d584ad868",
+  "r2_key": "a/v1/375660fa-1f77-40ca-867c-584d584ad868/738d7dac-cb7c-4bf1-9664-64450270f946/readers-cinderella.jpg",
+  "size": 1527532,
+  "url": "/__l5e/assets-v1/738d7dac-cb7c-4bf1-9664-64450270f946/readers-cinderella.jpg",
+  "version": 1
 }
