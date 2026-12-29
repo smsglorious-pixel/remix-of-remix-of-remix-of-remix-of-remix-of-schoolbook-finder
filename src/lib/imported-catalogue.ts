@@ -60,7 +60,7 @@ export function selectCatalogue(products: ImportedProduct[], search: CatalogueSe
 }
 
 export function bookPageQuery(department: "all" | "nursery" | "primary" | "secondary" | "alevel" | "university" | "stories" | "reference" | "stationery" | "faith" | "more", search: CatalogueSearch) {
-  return queryOptions({ queryKey: ["book-page", department, search], queryFn: ({ client }) => createCatalogueReader(client).browseBooks(department, search), staleTime: 5 * 60_000, gcTime: 2 * 60_000 });
+  return queryOptions({ queryKey: ["book-page", department, search], queryFn: ({ client, signal }) => createCatalogueReader(client).browseBooks(department, search, signal), staleTime: 5 * 60_000, gcTime: 2 * 60_000 });
 }
 export function bookDetailQuery(key: string) {
   return queryOptions({ queryKey: ["book-detail", key], queryFn: ({ client }) => createCatalogueReader(client).findBook(key), staleTime: 5 * 60_000, gcTime: 2 * 60_000 });

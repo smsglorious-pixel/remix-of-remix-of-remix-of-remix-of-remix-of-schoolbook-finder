@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/post.guide-to-buying-school-supplies-in-uganda.css?raw";
 
 export const Route = createFileRoute("/post_/guide-to-buying-school-supplies-in-uganda")({

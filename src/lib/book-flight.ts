@@ -1,4 +1,4 @@
-/** Match the source site's automatic low-data / low-memory fallback. */
+/** Keep optional 3D downloads away from slow connections and budget phones. */
 export function canRunBookFlight(device: {
   reducedMotion: boolean;
   saveData: boolean;
@@ -6,6 +6,6 @@ export function canRunBookFlight(device: {
   deviceMemory: number | null;
 }): boolean {
   return !device.reducedMotion && !device.saveData &&
-    !/2g/.test(device.effectiveType) &&
-    !(device.deviceMemory !== null && device.deviceMemory < 2);
+    !/2g|3g/.test(device.effectiveType) &&
+    !(device.deviceMemory !== null && device.deviceMemory < 4);
 }

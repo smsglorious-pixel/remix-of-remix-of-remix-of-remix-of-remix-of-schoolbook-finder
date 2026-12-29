@@ -2,7 +2,7 @@ import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useCoverBand } from "../lib/use-cover-band";
 
-const observers: { margin: string; notify(visible: boolean): void }[] = [];
+const observers: { margin: string; targets: Element[]; notify(visible: boolean): void }[] = [];
 const raf = vi.fn(() => 1);
 
 function Band() {
@@ -15,10 +15,12 @@ beforeEach(() => {
   raf.mockClear();
   vi.stubGlobal("requestAnimationFrame", raf);
   vi.stubGlobal("IntersectionObserver", class {
+    targets: Element[] = [];
     constructor(callback: IntersectionObserverCallback, options: IntersectionObserverInit) {
-      observers.push({ margin: options.rootMargin ?? "", notify: visible => callback([{ isIntersecting: visible } as IntersectionObserverEntry], this as unknown as IntersectionObserver) });
+      observers.push({ margin: options.rootMargin ?? "", targets: this.targets, notify: visible => callback(this.targets.map(target => ({ target, isIntersecting: visible } as IntersectionObserverEntry)), this as unknown as IntersectionObserver) });
     }
-    observe() {}
+    observe(target: Element) { this.targets.push(target); }
+    unobserve() {}
     disconnect() {}
   });
 });
@@ -29,6 +31,7 @@ describe("Lightweight decorative covers", () => {
     const { container } = render(<Band />);
     const image = container.querySelector("img");
     expect(image?.getAttribute("src")).toBeNull();
+    expect(observers.find(observer => observer.margin === "600px")?.targets).toEqual([image]);
     act(() => observers.find(observer => observer.margin === "600px")?.notify(true));
     expect(image?.getAttribute("src")).toBe("/cover.jpg");
     expect(image?.loading).toBe("eager");

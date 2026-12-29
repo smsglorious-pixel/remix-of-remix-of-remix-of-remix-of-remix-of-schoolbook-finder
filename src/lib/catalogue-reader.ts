@@ -22,7 +22,7 @@ export function createCatalogueReader(client: QueryClient) {
     staleTime: Infinity,
     gcTime: 5 * 60_000,
   });
-  async function browseBooks(department: string, filter: BookFilter): Promise<BookPage> {
+  async function browseBooks(department: string, filter: BookFilter, signal?: AbortSignal): Promise<BookPage> {
     const key = department === "all" ? "all" : `department/${department}`;
     const requested = Math.max(1, Math.floor(Number.isFinite(filter.page) ? filter.page! : 1));
     if (!filter.q?.trim() && !filter.class && !filter.subject && !filter.sort) {
@@ -39,7 +39,7 @@ export function createCatalogueReader(client: QueryClient) {
       if (!result) throw new Error("The catalog page could not be loaded. Please try again.");
       return result;
     }
-    return searchCatalogue({ data: {
+    return searchCatalogue({ ...(signal ? { signal } : {}), data: {
       department: department as Parameters<typeof searchCatalogue>[0]["data"]["department"],
       ...(filter.q ? { q: filter.q.slice(0, 256) } : {}),
       ...(filter.class ? { class: filter.class.slice(0, 80) } : {}),

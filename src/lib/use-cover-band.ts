@@ -26,16 +26,17 @@ export function useCoverBand() {
     }, { rootMargin: "200px" });
     // Transforms hide incoming images from native lazy loading; fetch only near the band.
     const loader = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      band.querySelectorAll<HTMLImageElement>("img[data-src]").forEach(image => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const image = entry.target as HTMLImageElement;
         image.loading = "eager";
         image.src = image.dataset["src"] ?? "";
         image.removeAttribute("data-src");
+        loader.unobserve(image);
       });
-      loader.disconnect();
     }, { rootMargin: "600px" });
     observer.observe(band);
-    loader.observe(band);
+    band.querySelectorAll<HTMLImageElement>("img[data-src]").forEach(image => loader.observe(image));
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     motion.addEventListener("change", update);

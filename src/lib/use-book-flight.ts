@@ -61,6 +61,9 @@ export function useBookFlight() {
 
     void (async () => {
       try {
+        // Shopping and the original shelf paint before downloading optional 3D.
+        await Promise.all(entrances.map(animation => animation.finished.catch(() => {})));
+        if (cancelled) return;
         const path = "/animations/winners-flight.js";
         const renderer = await import(/* @vite-ignore */ path);
         if (cancelled) return;
@@ -72,7 +75,6 @@ export function useBookFlight() {
         if (cancelled) { scene.dispose(); return; }
         controller.current = scene;
         // Finish the original entrance before handing over to the settled FRESH copy.
-        await Promise.all(entrances.map(animation => animation.finished.catch(() => {})));
         if (cancelled) return;
         const activate = () => {
           if (cancelled || window.scrollY >= 40) return;

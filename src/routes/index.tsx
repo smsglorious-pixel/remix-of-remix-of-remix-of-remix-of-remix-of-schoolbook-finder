@@ -161,11 +161,11 @@ function BookshopHero() {
       <div className="in mx-auto max-w-[1320px] text-center">
         <ImportedHeroHeading flying={false} />
         <div className="items-end gap-[clamp(12px,1.9vw,26px)] justify-center [perspective:1500px]" id="shelf">
-          {shelfBooks.map((book, index) => <button key={book.src} className={"bk aspect-[0.74/1] flex-none relative" + (openBook === book.label ? " open" : "")} type="button" aria-expanded={openBook === book.label} onClick={() => setOpenBook(open => open === book.label ? null : book.label)} aria-label={book.label}>
-            <span className="pg">{book.title}<b className="text-[15px] mt-auto">{book.price}</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+          {shelfBooks.map((book, index) => <a key={book.src} className={"bk aspect-[0.74/1] flex-none relative" + (openBook === book.label ? " open" : "")} href={`https://wa.me/256750687790?text=${encodeURIComponent(`Hello Fresh Teacher’s Bookshop, please confirm price and availability for ${book.title}.`)}`} aria-expanded={openBook === book.label} onClick={event => { if (openBook !== book.label) { event.preventDefault(); setOpenBook(book.label); } }} aria-label={openBook === book.label ? `${book.title}. Enquire on WhatsApp` : book.label}>
+            <span className="pg">{book.title}<b className="text-[15px] mt-auto">{book.price}</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Enquire on WhatsApp</i></span>
             <span className="sp" />
             <span className="cvr"><img src={book.src} alt="" width="160" height="220" fetchPriority={index === 0 ? "high" : "auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>)}
+          </a>)}
         </div>
       </div>
       <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) [box-shadow:rgb(122,114,240)_0px_-6px_inset] h-[26px] relative z-1" />
