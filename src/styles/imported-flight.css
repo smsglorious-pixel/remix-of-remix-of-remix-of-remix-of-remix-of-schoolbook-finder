@@ -9,4 +9,6 @@
 /* Keep the hidden renderer measurable while its texture loads. */
 .fl3:not(.go3){height:0;overflow:hidden}
 .fl3:not(.go3) .fp{display:block;position:absolute;top:0;width:100%;height:calc(100svh - var(--hh,116px));visibility:hidden;pointer-events:none}
+/* The shelf already introduces FRESH; keep its flight copy settled at handoff. */
+.fl3 .wn i{animation:none}
 @media(prefers-reduced-motion:reduce){.wn i,.tip span{animation:none!important}.bk{transition:none!important}}
