@@ -52,4 +52,4 @@ export const readerCovers = [
   { title: "Sonic", slug: "sonic", source: "Sonic_Book_Cover_1.jpg", url: cover24.url, width: 1292, height: 1920 },
 ] as const;
 
-export const readerEnquiry = (title: string) => "https://wa.me/256701575379?text=" + encodeURIComponent("Hello Fresh Teacher’s Bookshop, please confirm the price and availability of the uploaded edition of " + title + ".");
+export const readerEnquiry = (title: string) => "https://wa.me/256750687790?text=" + encodeURIComponent("Hello Fresh Teacher’s Bookshop, please confirm the price and availability of the uploaded edition of " + title + ".");

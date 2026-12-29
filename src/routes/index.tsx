@@ -118,7 +118,7 @@ function Index() {
           </details>
           <details>
             <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">What if I cannot find an item?</summary>
-            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Send us the name on WhatsApp 0701 575 379. We check, tell you the price, and arrange delivery or pickup once you agree.</p>
+            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Send us the name on WhatsApp 0750 687 790. We check, tell you the price, and arrange delivery or pickup once you agree.</p>
           </details>
           <details>
             <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Do you have revision guides and past papers?</summary>
@@ -426,7 +426,7 @@ function ImportedSectionFromNewTaxiPark() {
         <div>
           <h2>From Fresh Teacher’s Bookshop to your doorstep.</h2>
           <p style={{ maxWidth: "42ch" }}>Further away? Send your list and we will quote shipping before you pay.</p>
-          <a className="btn w" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20quote%20shipping%20to%3A%20">Ask for a shipping quote</a>
+          <a className="btn w" href="https://wa.me/256750687790?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20quote%20shipping%20to%3A%20">Ask for a shipping quote</a>
         </div>
         <svg className="h-auto overflow-visible w-full" viewBox="0 0 660 480" role="img" aria-label="Routes from Kampala to Mbale, Gulu, Masaka and Fortportal">
           <g>
@@ -582,7 +582,6 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

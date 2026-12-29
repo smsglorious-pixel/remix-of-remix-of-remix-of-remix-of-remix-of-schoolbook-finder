@@ -80,7 +80,7 @@ function ImportedSectionShippingReturns() {
       <h2>Delivery Expectations</h2>
       <li className="my-[8px] mx-0">Delivery times are estimates and may vary due to factors such as weather, carrier delays, or customs processing for international orders.</li>
       <li className="my-[8px] mx-0">Fresh Teacher’s Bookshop is not responsible for delays caused by third-party carriers or unforeseen circumstances beyond our control.</li>
-      <li className="my-[8px] mx-0">If your order has not arrived within the estimated delivery window, please contact our customer service team at winnersbookshop@gmail.com.</li>
+      <li className="my-[8px] mx-0">If your order has not arrived within the estimated delivery window, please contact our customer service team at freshteacheruganda256@gmail.com.</li>
       <h2>Lost or Damaged Shipments</h2>
       <li className="my-[8px] mx-0">If your order is lost or arrives damaged, please notify us within 14 days of the expected delivery date.</li>
       <li className="my-[8px] mx-0">For damaged items, please provide photographic evidence and a description of the issue. We will arrange for a replacement or refund, subject to availability.</li>
@@ -90,7 +90,7 @@ function ImportedSectionShippingReturns() {
       <li className="my-[8px] mx-0">We do not ship to P.O. boxes for expedited or international orders.</li>
       <li className="my-[8px] mx-0">Some regions may have additional shipping restrictions due to local regulations or carrier limitations. These will be indicated at checkout.</li>
       <h2>Contact Us</h2>
-      <li className="my-[8px] mx-0">For any questions or concerns regarding our shipping policy or your order, please contact our customer service team at winnersbookshop@gmail.com or call us at +256772575379, Monday through Friday, 9:00 AM to 5:00 PM EAT.</li>
+      <li className="my-[8px] mx-0">For any questions or concerns regarding our shipping policy or your order, please contact our customer service team at freshteacheruganda256@gmail.com or call us at +256786812837, Monday through Friday, 9:00 AM to 5:00 PM EAT.</li>
       <li className="my-[8px] mx-0">Fresh Teacher’s Bookshop reserves the right to update or modify this Shipping Policy at any time. Changes will be effective upon posting to our website.</li>
       <h2>Eligibility for Returns and Exchanges</h2>
       <p>Fresh Teacher’s Bookshop, located in Kampala, Uganda, accepts returns and exchanges for items purchased through our online store, subject to the following conditions:</p>
@@ -99,7 +99,7 @@ function ImportedSectionShippingReturns() {
       <li className="my-[8px] mx-0">Proof of Purchase: A valid order confirmation or receipt is required for all returns and exchanges.</li>
       <li className="my-[8px] mx-0">Non-Returnable Items: Special orders, personalized items, e-books, and gift cards are not eligible for return or exchange unless defective.</li>
       <h2>Return Process</h2>
-      <li className="my-[8px] mx-0">Initiating a Return: Contact our customer service team at winnersbookshop@gmail.com or call +256772575379 within 14 days of delivery to request a return. Provide your order number and a brief description of the reason for the return.</li>
+      <li className="my-[8px] mx-0">Initiating a Return: Contact our customer service team at freshteacheruganda256@gmail.com or call +256786812837 within 14 days of delivery to request a return. Provide your order number and a brief description of the reason for the return.</li>
       <li className="my-[8px] mx-0">Return Shipping: Customers are responsible for return shipping costs unless the item is defective or the return is due to an error on our part (e.g., incorrect item shipped). We recommend using a trackable shipping method, as we are not responsible for items lost during return transit.</li>
       <li className="my-[8px] mx-0">Inspection: Once the returned item is received at our facility in Kampala, we will inspect it to ensure it meets the eligibility criteria. This process typically takes 3–5 business days.</li>
       <h2>Refunds</h2>
@@ -111,14 +111,14 @@ function ImportedSectionShippingReturns() {
       <li className="my-[8px] mx-0">Process: Contact our customer service team to request an exchange. If the replacement item is of higher value, you will be responsible for the price difference. If the replacement item is of lower value, we will issue a refund for the difference.</li>
       <li className="my-[8px] mx-0">Shipping for Exchanges: For exchanges due to customer preference, the customer is responsible for shipping costs both ways. For defective items or errors on our part, we will cover shipping costs for the replacement.</li>
       <h2>Defective or Incorrect Items</h2>
-      <li className="my-[8px] mx-0">If you receive a defective or incorrect item, please notify us within 14 days of delivery by emailing winnersbookshop@gmail.com with photographic evidence and a description of the issue.</li>
+      <li className="my-[8px] mx-0">If you receive a defective or incorrect item, please notify us within 14 days of delivery by emailing freshteacheruganda256@gmail.com with photographic evidence and a description of the issue.</li>
       <li className="my-[8px] mx-0">We will provide a prepaid return label (for shipments within Uganda) or reimburse reasonable shipping costs (for international shipments) and arrange for a replacement or refund, subject to availability.</li>
       <h2>International Returns</h2>
       <li className="my-[8px] mx-0">International customers are responsible for return shipping costs unless the return is due to a defective item or an error on our part.</li>
       <li className="my-[8px] mx-0">Additional customs fees, duties, or taxes incurred during the return process are the responsibility of the customer.</li>
       <li className="my-[8px] mx-0">Please allow additional time for international returns to be processed due to varying transit times.</li>
       <h2>Contact Us</h2>
-      <li className="my-[8px] mx-0">For any questions or concerns regarding our Return and Exchange Policy or to initiate a return or exchange, please contact our customer service team at winnersbookshop@gmail.com or call +256772575379, Monday through Friday, 9:00 AM to 5:00 PM EAT.</li>
+      <li className="my-[8px] mx-0">For any questions or concerns regarding our Return and Exchange Policy or to initiate a return or exchange, please contact our customer service team at freshteacheruganda256@gmail.com or call +256786812837, Monday through Friday, 9:00 AM to 5:00 PM EAT.</li>
       <li className="my-[8px] mx-0">Fresh Teacher’s Bookshop reserves the right to update or modify this Return and Exchange Policy at any time. Changes will be effective upon posting to our website.</li>
     </section>
   );
@@ -237,7 +237,6 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

@@ -56,10 +56,10 @@ function ImportedSectionWeAreWithYou() {
         <h1 className="text-[clamp(34px,5.4vw,60px)]">We are with you all the way.</h1>
         <p style={{ fontSize: "19px", maxWidth: "38ch" }}>Stuck on a title, a class or a payment? A person at the shop answers.</p>
         <p>
-          <a className="btn wa" href="https://wa.me/256701575379">WhatsApp 0701 575 379</a>
+          <a className="btn wa" href="https://wa.me/256750687790">WhatsApp 0750 687 790</a>
         </p>
         <p>
-          <a className="btn l" href="tel:+256772575379">Call 0772 575 379</a>
+          <a className="btn l" href="tel:+256786812837">Call 0786 812 837</a>
         </p>
         <p>Golden Years House,<br />Shop 692, Ground Floor,<br />Kanyanya, Kitara</p>
         <p>
@@ -72,16 +72,8 @@ function ImportedSectionWeAreWithYou() {
           <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Search or pick a class, tap Add, open your bag and choose Checkout. You can also send the same bag to us on WhatsApp with one tap.</p>
         </details>
         <details>
-          <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">How much is delivery?</summary>
-          <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">UGX 5,000, and free once your bag reaches UGX 250,000, to Uganda, Kenya, Tanzania, Rwanda and Burundi. For anywhere else, message us for a quote before you pay.</p>
-        </details>
-        <details>
-          <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Which currency do I pay in?</summary>
-          <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Uganda shillings. The currency picker at the top shows a guide price in your own money; your bank or mobile money provider sets the final rate.</p>
-        </details>
-        <details>
           <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">What if I cannot find an item?</summary>
-          <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Send the name on WhatsApp 0701 575 379. We check, tell you the price, and arrange delivery or pickup once you agree.</p>
+          <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Send the name on WhatsApp 0750 687 790. We check, tell you the price, and arrange delivery or pickup once you agree.</p>
         </details>
         <details>
           <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Why do some books show a drawn jacket?</summary>
@@ -213,7 +205,6 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

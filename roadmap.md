@@ -15,4 +15,7 @@
 
 # Shop details updates
 
+- [x] Update WhatsApp, call, and email details throughout the app.
+- [x] Remove the delivery and currency FAQs and the footer currency note.
+
 - [x] Verify level names throughout the app, updated delivery copy and cities, shop address and map, and removed contact blocks on all 31 routes at phone and desktop sizes; all 21 tests passed.

@@ -14,7 +14,7 @@ describe("uploaded cover choices", () => {
   });
   it("sends edition enquiries to the bookshop without inventing prices", () => {
     const url = new URL(readerEnquiry("Minions"));
-    expect(url.pathname).toBe("/256701575379");
+    expect(url.pathname).toBe("/256750687790");
     expect(url.searchParams.get("text")).toContain("uploaded edition of Minions");
   });
 });

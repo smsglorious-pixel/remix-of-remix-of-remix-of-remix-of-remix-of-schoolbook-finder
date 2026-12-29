@@ -70,7 +70,7 @@ function ImportedSectionPrivacyPolicy() {
       <h2>How We Use Your Information</h2>
       <p>Fresh Teacher’s Bookshop uses your information for the following purposes:</p>
       <li className="my-[8px] mx-0">Order Processing: To process and fulfill your orders, including payment processing, shipping, and order confirmation.</li>
-      <li className="my-[8px] mx-0">Customer Service: To respond to inquiries, provide support, and resolve issues via email (winnersbookshop@gmail.com) or phone (+256772575379).</li>
+      <li className="my-[8px] mx-0">Customer Service: To respond to inquiries, provide support, and resolve issues via email (freshteacheruganda256@gmail.com) or phone (+256786812837).</li>
       <li className="my-[8px] mx-0">Account Management: To manage your account, maintain order history, and provide personalized recommendations.</li>
       <li className="my-[8px] mx-0">Marketing and Communications: To send promotional emails, newsletters, or updates about our products and services, with your consent where required by law. You may opt out of marketing communications at any time by following the unsubscribe instructions in our emails.</li>
       <li className="my-[8px] mx-0">Website Improvement: To analyze website usage, enhance functionality, and optimize user experience through aggregated and anonymized data.</li>
@@ -99,7 +99,7 @@ function ImportedSectionPrivacyPolicy() {
       <li className="my-[8px] mx-0">Deletion: Request deletion of your personal information, subject to legal retention obligations.</li>
       <li className="my-[8px] mx-0">Opt-Out: Unsubscribe from marketing communications by clicking the unsubscribe link in our emails or contacting us directly.</li>
       <li className="my-[8px] mx-0">Cookies: Manage cookie preferences through your browser settings or by opting out of non-essential cookies on our website.</li>
-      <p>To exercise any of these rights, please contact us at winnersbookshop@gmail.com or +256772575379. We will respond to your request within 30 days, subject to verification of your identity.</p>
+      <p>To exercise any of these rights, please contact us at freshteacheruganda256@gmail.com or +256786812837. We will respond to your request within 30 days, subject to verification of your identity.</p>
       <h2>International Data Transfers</h2>
       <p>For international orders, your personal information may be transferred to and processed in countries outside Uganda, such as for payment processing or shipping. These transfers are conducted in compliance with applicable data protection laws, using safeguards such as contractual agreements with third-party providers to ensure your information is protected. By placing an international order, you consent to such transfers.</p>
       <h2>Cookies</h2>
@@ -114,8 +114,8 @@ function ImportedSectionPrivacyPolicy() {
       <p>This Privacy Policy is governed by the laws of Uganda. Any disputes arising from this policy or our handling of your personal information shall be subject to the exclusive jurisdiction of the courts in Kampala, Uganda.</p>
       <h2>Contact Information</h2>
       <p>For any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact our customer service team:</p>
-      <li className="my-[8px] mx-0">Email: winnersbookshop@gmail.com</li>
-      <li className="my-[8px] mx-0">Phone: +256772575379</li>
+      <li className="my-[8px] mx-0">Email: freshteacheruganda256@gmail.com</li>
+      <li className="my-[8px] mx-0">Phone: +256786812837</li>
       <li className="my-[8px] mx-0">Hours: Monday through Friday, 9:00 AM to 5:00 PM East Africa Time (EAT)</li>
       <li className="my-[8px] mx-0">Address: Fresh Teacher’s Bookshop, Kampala, Uganda</li>
       <h2>Entire Agreement</h2>
@@ -238,7 +238,6 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

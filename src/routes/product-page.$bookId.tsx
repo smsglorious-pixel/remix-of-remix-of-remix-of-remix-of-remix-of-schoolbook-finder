@@ -82,7 +82,7 @@ function Index() {
             {book.classIds.length > 0 && <p>Classes: {book.classIds.join(", ").toUpperCase()}</p>}
             {book.options.map(option => <label key={option.name} className="block my-[16px]">{option.name}<select className="min-h-[44px] ml-[12px]">{option.choices.map(choice => <option key={choice}>{choice}</option>)}</select></label>)}
             <label className="block my-[16px]">Quantity <input type="number" min="1" max="99" value={quantity} onChange={event => setQuantity(Math.max(1, Math.min(99, Math.floor(Number(event.target.value)) || 1)))} className="min-h-[44px] w-[80px] ml-[12px]" /></label>
-            <a className="btn r inline-flex min-h-[48px]" href={`https://wa.me/256701575379?text=${encodeURIComponent(`Hello Fresh Teacher’s Bookshop, ${book.price === null ? "please quote a price for" : "please confirm price and availability for"} ${quantity} copy/copies of ${book.title}.`)}`}>{book.price === null ? "Ask for price on WhatsApp" : "Enquire on WhatsApp"}</a>
+            <a className="btn r inline-flex min-h-[48px]" href={`https://wa.me/256750687790?text=${encodeURIComponent(`Hello Fresh Teacher’s Bookshop, ${book.price === null ? "please quote a price for" : "please confirm price and availability for"} ${quantity} copy/copies of ${book.title}.`)}`}>{book.price === null ? "Ask for price on WhatsApp" : "Enquire on WhatsApp"}</a>
           </div>
         </article>
       </main>
@@ -205,7 +205,6 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px] px-(--in) [padding-block:0px_104px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

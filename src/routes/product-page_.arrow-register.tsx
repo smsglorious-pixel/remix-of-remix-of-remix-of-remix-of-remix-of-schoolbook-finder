@@ -78,7 +78,7 @@ function ImportedArticleArrowRegister() {
             <button className="h-[52px] w-[50px]" type="button" aria-label="One more">+</button>
           </div>
           <button className="btn r" id="ab" type="button">Add to bag</button>
-          <a className="btn wa" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20I%20am%20looking%20at%20Arrow%20Register%20(UGX%204%2C000).%20https%3A%2F%2Fwww.winnersbookshop.com%2Fproduct-page%2Farrow-register">Ask about it</a>
+          <a className="btn wa" href="https://wa.me/256750687790?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20I%20am%20looking%20at%20Arrow%20Register%20(UGX%204%2C000).%20https%3A%2F%2Fwww.winnersbookshop.com%2Fproduct-page%2Farrow-register">Ask about it</a>
         </div>
         <p>Delivery UGX 5,000, free from UGX 250,000. Or collect from Golden Years House, Shop 692, Ground Floor, Kanyanya, Kitara.</p>
         <dl className="gap-y-[9px] gap-x-[26px] grid-cols-[max-content_1fr] mt-[26px] mr-0 mb-0 ml-0 pt-[18px]">
@@ -363,7 +363,6 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px] px-(--in) [padding-block:0px_104px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }
