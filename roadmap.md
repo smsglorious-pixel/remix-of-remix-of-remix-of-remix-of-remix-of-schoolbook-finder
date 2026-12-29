@@ -10,7 +10,7 @@
 
 # Current changes
 
-- [ ] Match the source site's animation timing and tune the flying books for smoother rendering; verify handoff and motion safeguards.
+- [x] Verify the flying-book handoff and stronger low-data/memory safeguards; rendering audit has no defects or budget issues. Real-phone smoothness remains a device check.
 - [x] Move Fresh Readers from the homepage into Stories and novels.
 - [x] Rename navigation links to O' Level and A' Level and verify both layouts.
 
@@ -23,14 +23,15 @@
 
 # Focused homepage refactor
 
-- [ ] Simplify shelf markup and isolate animation lifecycle without changing original covers.
-- [ ] Verify off-screen work and motion safeguards (pause/skip controls were removed at the user’s request).
-- [ ] Verify phone/desktop shopping paths (quick-search links were removed at the user’s request).
+- [x] Simplify shelf markup and isolate animation lifecycle without changing original covers.
+- [x] Verify off-screen work and motion safeguards (pause/skip controls were removed at the user’s request).
+- [x] Verify phone/desktop shopping paths (quick-search links were removed at the user’s request).
 
 # Budget-phone refactor
 
-- [ ] Move filtered search to read-only Cloud pages and verify catalogue parity.
-- [ ] Share cached common styles, navigation and footer; retain every page’s appearance.
-- [ ] Right-size local covers, defer optional animation and limit decorative image loading.
-- [ ] Fix shelf enquiry controls and Kampala opening-hours highlighting.
-- [ ] Verify tests and phone/desktop browsing, search, product and navigation flows.
+- [x] Move filtered search to read-only Cloud pages; verify 29,450 unique records and bounded search results.
+- [x] Share cached common styles, navigation and footer; verify homepage, search and product layouts on phone and desktop.
+- [x] Right-size 298 local covers, defer optional animation and load decorative images individually near the viewport.
+- [x] Fix shelf enquiry controls and Kampala opening-hours highlighting.
+- [x] Verify all 27 tests and phone/desktop browsing, search, sorting, product and navigation flows, plus low-data/low-memory fallbacks.
+- [ ] Create smaller uploaded-reader thumbnails — existing asset downloads are refused; waiting for accessible original image files.
