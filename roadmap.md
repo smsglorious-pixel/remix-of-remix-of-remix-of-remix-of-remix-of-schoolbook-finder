@@ -24,5 +24,13 @@
 # Focused homepage refactor
 
 - [ ] Simplify shelf markup and isolate animation lifecycle without changing original covers.
-- [ ] Reduce off-screen work, preserve motion safeguards, and add pause/skip controls.
-- [ ] Add lightweight quick-search links and verify phone/desktop shopping paths.
+- [ ] Verify off-screen work and motion safeguards (pause/skip controls were removed at the user’s request).
+- [ ] Verify phone/desktop shopping paths (quick-search links were removed at the user’s request).
+
+# Budget-phone refactor
+
+- [ ] Move filtered search to read-only Cloud pages and verify catalogue parity.
+- [ ] Share cached common styles, navigation and footer; retain every page’s appearance.
+- [ ] Right-size local covers, defer optional animation and limit decorative image loading.
+- [ ] Fix shelf enquiry controls and Kampala opening-hours highlighting.
+- [ ] Verify tests and phone/desktop browsing, search, product and navigation flows.

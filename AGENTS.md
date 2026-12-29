@@ -30,8 +30,12 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Source import architecture
-- Preserve the imported page markup in its TanStack route files and the public catalogue shards outside server code; this maintains the source experience without loading the catalogue into server memory.
+- Preserve the imported page markup in its TanStack route files and catalogue data outside server code; this maintains the source experience without loading the catalogue into server memory.
 - Keep target framework versions and platform runtime files; unused source platform integration scaffolding is not an application dependency.
 
 ## Imported book animation
 - The imported book animation uses three.js and the `3d-game` skill; read that skill before rendering or performance changes, because subtle texture and GPU issues need its checks.
+
+## Lightweight storefront
+- Share navigation and footer in the root layout and common imported rules in a cached stylesheet; this avoids repeated shell code without changing page markup.
+- Keep unfiltered browsing and detail reads in static catalogue shards; use the read-only Cloud search function for filters and sorting, returning at most 24 summaries, never whole indexes to shoppers.
