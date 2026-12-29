@@ -20,3 +20,9 @@
 - [x] Remove the delivery and currency FAQs and the footer currency note.
 
 - [x] Verify level names throughout the app, updated delivery copy and cities, shop address and map, and removed contact blocks on all 31 routes at phone and desktop sizes; all 21 tests passed.
+
+# Focused homepage refactor
+
+- [ ] Simplify shelf markup and isolate animation lifecycle without changing original covers.
+- [ ] Reduce off-screen work, preserve motion safeguards, and add pause/skip controls.
+- [ ] Add lightweight quick-search links and verify phone/desktop shopping paths.

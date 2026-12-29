@@ -1,13 +1,11 @@
 import type { CSSProperties } from "react";
 import { useState } from "react";
-import { useEffect } from "react";
-import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
 import flightCSS from "../styles/imported-flight.css?raw";
-import atlas from "../assets/readers-cover-atlas.webp.asset.json";
 import { readerCovers } from "../lib/reader-covers";
-import { canRunBookFlight } from "../lib/book-flight";
+import { useBookFlight } from "../lib/use-book-flight";
+import { useCoverBand } from "../lib/use-cover-band";
 import catalogueManifest from "../../public/catalogue-data/manifest.json";
 
 export const Route = createFileRoute("/")({
@@ -18,52 +16,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
 
-  const coversRef = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
-    const band = coversRef.current;
-    const topRow = band?.querySelector<HTMLElement>("#d0");
-    const bottomRow = band?.querySelector<HTMLElement>("#d1");
-    if (!band || !topRow || !bottomRow) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (reducedMotion.matches) {
-        topRow.style.transform = "none";
-        bottomRow.style.transform = "none";
-        return;
-      }
-      const rect = band.getBoundingClientRect();
-      const distance = window.innerHeight - rect.top;
-      // Original site's opposing, scroll-linked cover movement.
-      if (distance > -200 && rect.bottom > -200) {
-        topRow.style.transform = `translateX(${-distance * 0.55}px)`;
-        bottomRow.style.transform = `translateX(${distance * 0.55}px)`;
-      }
-    };
-    const onScroll = () => {
-      if (!reducedMotion.matches && !frame) frame = window.requestAnimationFrame(update);
-    };
-    // Transformed rows can keep native lazy loading from seeing incoming covers.
-    // Load both rows as the band approaches, not on the initial page view.
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      band.querySelectorAll<HTMLImageElement>("img").forEach(image => { image.loading = "eager"; });
-      observer.disconnect();
-    }, { rootMargin: "600px" });
-    observer.observe(band);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", update);
-    reducedMotion.addEventListener("change", update);
-    update();
-    return () => {
-      observer.disconnect();
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", update);
-      reducedMotion.removeEventListener("change", update);
-    };
-  }, []);
+  const coversRef = useCoverBand();
   return (
     <>
       <style>{capturedCSS}</style>
@@ -95,22 +48,28 @@ function Index() {
         </nav>
       </header>
       <main id="main">
-        <ImportedSectionWINNERSstartHere />
+        <BookshopHero />
         <ImportedSectionWhichClassAreYou />
+        <section className="in quick-searches mx-auto max-w-[1320px]" aria-labelledby="quick-search-title">
+          <h2 id="quick-search-title">Quick searches</h2>
+          <div className="quick-search-links">
+            {["MK", "Kobta", "Past papers", "Luganda", "Atlas", "Dictionary"].map(q => <Link key={q} to="/shop" search={{ q, page: 1 }}>{q}</Link>)}
+          </div>
+        </section>
         <ImportedSectionWalkTheShelves />
         <div ref={coversRef} data-testid="book-cover-band" className="dr bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
-          <div className="gap-[18px] w-max will-change-transform" id="d0">
-            {readerCovers.map(book => <img key={book.slug} src={book.url} alt="" loading="lazy" width="160" height="220" style={{ objectFit: "contain" }} />)}
+          <div className="gap-[18px] w-max" id="d0" data-cover-row="">
+            {readerCovers.map(book => <img key={book.slug} data-src={book.url} alt="" loading="lazy" decoding="async" width="160" height="220" style={{ objectFit: "contain" }} />)}
           </div>
-          <div className="gap-[18px] ml-[-1000px] w-max will-change-transform" id="d1">
-            {[...readerCovers].reverse().map(book => <img key={book.slug} src={book.url} alt="" loading="lazy" width="160" height="220" style={{ objectFit: "contain" }} />)}
+          <div className="gap-[18px] ml-[-1000px] w-max" id="d1" data-cover-row="">
+            {[...readerCovers].reverse().map(book => <img key={book.slug} data-src={book.url} alt="" loading="lazy" decoding="async" width="160" height="220" style={{ objectFit: "contain" }} />)}
           </div>
         </div>
-        <ImportedSectionFromNewTaxiPark />
+        <DeliverySection />
         <section className="sec in mx-auto max-w-[1320px]">
           <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between">
             <h2>Before you ask</h2>
-            <a className="font-semibold min-h-[44px]" href="/help">All help</a>
+            <Link className="font-semibold min-h-[44px]" to="/help">All help</Link>
           </div>
           <details>
             <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Do you deliver?</summary>
@@ -134,7 +93,7 @@ function Index() {
           </details>
         </section>
       </main>
-      <ImportedFooterClosedForTheNight />
+      <BookshopFooter />
       <div className="sr overflow-hidden w-px [clip-path:inset(50%)]" id="say" role="status" aria-live="polite" />
     </>
   );
@@ -173,72 +132,60 @@ function ImportedHeroHeading({ flying }: { flying: boolean }) {
   </>;
 }
 
-function ImportedSectionWINNERSstartHere() {
+const shelfBooks = [
+  {
+    "label": "MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open",
+    "title": "MK Junior Literacy Pupil’s Book 1",
+    "price": "UGX 18,500",
+    "src": "/site-assets/d246214720b11914.avif"
+  },
+  {
+    "label": "MK Primary English Pupil’s Book 5, UGX 24,500. Open",
+    "title": "MK Primary English Pupil’s Book 5",
+    "price": "UGX 24,500",
+    "src": "/site-assets/a02068bb7d7bb7d9.avif"
+  },
+  {
+    "label": "Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open",
+    "title": "Cambridge Advanced Learner’s Dictionary",
+    "price": "UGX 65,000",
+    "src": "/site-assets/80aafe8009c9f83f.avif"
+  },
+  {
+    "label": "Kobta junior workbook english - P2, UGX 16,000. Open",
+    "title": "Kobta junior workbook english - P2",
+    "price": "UGX 16,000",
+    "src": "/site-assets/abb9fa0ff082d47c.avif"
+  },
+  {
+    "label": "Longman Active Study Dictionary, UGX 55,000. Open",
+    "title": "Longman Active Study Dictionary",
+    "price": "UGX 55,000",
+    "src": "/site-assets/0d9b0dbc6c7b0f4d.avif"
+  },
+  {
+    "label": "MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open",
+    "title": "MK Integrated Primary Science Pupil’s Book 4",
+    "price": "UGX 27,000",
+    "src": "/site-assets/f54a2006990c868c.avif"
+  },
+  {
+    "label": "Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open",
+    "title": "Longhorn Integrated Science Pupil’s Book 6",
+    "price": "UGX 25,000",
+    "src": "/site-assets/93648d45a78c21fa.avif"
+  },
+  {
+    "label": "MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open",
+    "title": "MK Primary Mathematics Pupil’s Book 6 (Competence Based)",
+    "price": "UGX 27,000",
+    "src": "/site-assets/9560e6cdddff8e02.avif"
+  }
+];
+
+function BookshopHero() {
   const [openBook, setOpenBook] = useState<string | null>(null);
-  const [active, setActive] = useState(false);
-  const heroRef = useRef<HTMLElement | null>(null);
-  const flightRef = useRef<HTMLElement | null>(null);
-  const controller = useRef<{ start(): void; setPaused(value: boolean): void; dispose(): void } | null>(null);
-  useEffect(() => {
-    const hero = heroRef.current;
-    const section = flightRef.current;
-    if (!hero || !section) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
-    const allowed = canRunBookFlight({ reducedMotion: motion.matches, saveData: device.connection?.saveData ?? false, effectiveType: device.connection?.effectiveType ?? "", deviceMemory: device.deviceMemory ?? null });
-    if (!allowed) return;
-    let cancelled = false;
-    let removeScroll = () => {};
-    const entrances = [...hero.querySelectorAll<HTMLElement>(".bk")].filter(book => book.offsetWidth > 0).map((book, index) => {
-      const tilt = (index % 2 ? 1 : -1) * (9 + index % 3 * 5);
-      const turn = "rotateY(24deg)";
-      return book.animate([
-        { transform: `translateY(-120vh) rotate(${tilt * 2}deg) ${turn}`, easing: "cubic-bezier(.5,0,.9,.6)" },
-        { transform: `translateY(0) rotate(${tilt * .35}deg) ${turn}`, offset: .5, easing: "ease-out" },
-        { transform: `translateY(-52px) rotate(${-tilt * .3}deg) ${turn}`, offset: .68, easing: "ease-in" },
-        { transform: `translateY(0) rotate(${tilt * .12}deg) ${turn}`, offset: .84, easing: "ease-out" },
-        { transform: `translateY(-9px) ${turn}`, offset: .92, easing: "ease-in" }, { transform: turn },
-      ], { duration: 1250, delay: 120 + index * 130, fill: "backwards" });
-    });
-    const move = (event: PointerEvent) => hero.querySelector<HTMLElement>("#shelf")?.style.setProperty("--mx", (event.clientX / window.innerWidth * 2 - 1).toFixed(2));
-    hero.addEventListener("pointermove", move);
-    const disable = () => {
-      cancelled = true;
-      entrances.forEach(animation => animation.cancel());
-      controller.current?.dispose(); controller.current = null;
-      setActive(false);
-    };
-    motion.addEventListener("change", disable);
-    const lost = () => { if (!cancelled) disable(); };
-    section.querySelector("canvas")?.addEventListener("webglcontextlost", lost);
-    void (async () => {
-      try {
-        const flightPath = "/animations/winners-flight.js";
-        const wallPath = "/animations/winners-wall.js";
-        const [renderer, wall] = await Promise.all([import(/* @vite-ignore */ flightPath), import(/* @vite-ignore */ wallPath)]);
-        if (cancelled) return;
-        const scene = await renderer.flight(section, readerCovers.length ? Array.from({ length: 40 }, (_, i) => { const book = readerCovers[i % readerCovers.length]!; return [book.slug, book.title]; }) : wall.default, atlas.url);
-        if (cancelled) { scene.dispose(); return; }
-        controller.current = scene;
-        // Do not jump back to the top if someone starts browsing before loading finishes.
-        if (window.scrollY < 40) setActive(true);
-        else {
-          const backToTop = () => { if (!cancelled && window.scrollY < 40) { setActive(true); window.removeEventListener("scroll", backToTop); } };
-          window.addEventListener("scroll", backToTop, { passive: true });
-          removeScroll = () => window.removeEventListener("scroll", backToTop);
-        }
-      } catch { /* Texture or WebGL unavailable: keep the working shelf. */ }
-    })();
-    return () => {
-      cancelled = true; removeScroll();
-      entrances.forEach(animation => animation.cancel());
-      hero.removeEventListener("pointermove", move);
-      motion.removeEventListener("change", disable);
-      section.querySelector("canvas")?.removeEventListener("webglcontextlost", lost);
-      controller.current?.dispose(); controller.current = null;
-    };
-  }, []);
-  useEffect(() => { if (active) controller.current?.start(); }, [active]);
+  const { heroRef, flightRef, active, paused, togglePaused } = useBookFlight();
   return (
     <>
     <style>{flightCSS}</style>
@@ -246,57 +193,27 @@ function ImportedSectionWINNERSstartHere() {
       <div className="in mx-auto max-w-[1320px] text-center">
         <ImportedHeroHeading flying={false} />
         <div className="items-end gap-[clamp(12px,1.9vw,26px)] justify-center [perspective:1500px]" id="shelf">
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open'} onClick={() => setOpenBook(open => open === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open' ? null : 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open')} aria-label="MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Junior Literacy Pupil’s Book 1<b className="text-[15px] mt-auto">UGX 18,500</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]"><img src="/site-assets/d246214720b11914.avif" alt="" width="160" height="220" fetchPriority={"high"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Primary English Pupil’s Book 5, UGX 24,500. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Primary English Pupil’s Book 5, UGX 24,500. Open'} onClick={() => setOpenBook(open => open === 'MK Primary English Pupil’s Book 5, UGX 24,500. Open' ? null : 'MK Primary English Pupil’s Book 5, UGX 24,500. Open')} aria-label="MK Primary English Pupil’s Book 5, UGX 24,500. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Primary English Pupil’s Book 5<b className="text-[15px] mt-auto">UGX 24,500</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]"><img src="/site-assets/a02068bb7d7bb7d9.avif" alt="" width="160" height="220" fetchPriority={"auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open'} onClick={() => setOpenBook(open => open === 'Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open' ? null : 'Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open')} aria-label="Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Cambridge Advanced Learner’s Dictionary<b className="text-[15px] mt-auto">UGX 65,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]"><img src="/site-assets/80aafe8009c9f83f.avif" alt="" width="160" height="220" fetchPriority={"auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'Kobta junior workbook english - P2, UGX 16,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'Kobta junior workbook english - P2, UGX 16,000. Open'} onClick={() => setOpenBook(open => open === 'Kobta junior workbook english - P2, UGX 16,000. Open' ? null : 'Kobta junior workbook english - P2, UGX 16,000. Open')} aria-label="Kobta junior workbook english - P2, UGX 16,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Kobta junior workbook english - P2<b className="text-[15px] mt-auto">UGX 16,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]"><img src="/site-assets/abb9fa0ff082d47c.avif" alt="" width="160" height="220" fetchPriority={"auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'Longman Active Study Dictionary, UGX 55,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'Longman Active Study Dictionary, UGX 55,000. Open'} onClick={() => setOpenBook(open => open === 'Longman Active Study Dictionary, UGX 55,000. Open' ? null : 'Longman Active Study Dictionary, UGX 55,000. Open')} aria-label="Longman Active Study Dictionary, UGX 55,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Longman Active Study Dictionary<b className="text-[15px] mt-auto">UGX 55,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]"><img src="/site-assets/0d9b0dbc6c7b0f4d.avif" alt="" width="160" height="220" fetchPriority={"auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open'} onClick={() => setOpenBook(open => open === 'MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open' ? null : 'MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open')} aria-label="MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Integrated Primary Science Pupil’s Book 4<b className="text-[15px] mt-auto">UGX 27,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]"><img src="/site-assets/f54a2006990c868c.avif" alt="" width="160" height="220" fetchPriority={"auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open'} onClick={() => setOpenBook(open => open === 'Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open' ? null : 'Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open')} aria-label="Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Longhorn Integrated Science Pupil’s Book 6<b className="text-[15px] mt-auto">UGX 25,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]"><img src="/site-assets/93648d45a78c21fa.avif" alt="" width="160" height="220" fetchPriority={"auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>
-          <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open'} onClick={() => setOpenBook(open => open === 'MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open' ? null : 'MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open')} aria-label="MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open">
-            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Primary Mathematics Pupil’s Book 6 (Competence Based)<b className="text-[15px] mt-auto">UGX 27,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
-            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
-            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]"><img src="/site-assets/9560e6cdddff8e02.avif" alt="" width="160" height="220" fetchPriority={"auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
-          </button>
+          {shelfBooks.map((book, index) => <button key={book.src} className={"bk aspect-[0.74/1] flex-none relative" + (openBook === book.label ? " open" : "")} type="button" aria-expanded={openBook === book.label} onClick={() => setOpenBook(open => open === book.label ? null : book.label)} aria-label={book.label}>
+            <span className="pg">{book.title}<b className="text-[15px] mt-auto">{book.price}</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp" />
+            <span className="cvr"><img src={book.src} alt="" width="160" height="220" fetchPriority={index === 0 ? "high" : "auto"} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></span>
+          </button>)}
         </div>
       </div>
       <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) [box-shadow:rgb(122,114,240)_0px_-6px_inset] h-[26px] relative z-1" />
     </section>
-    <section ref={flightRef} id="fl3" className={active ? "fl3 go3" : "fl3"} aria-label="The shop in one book">
+    <section ref={flightRef} id="fl3" data-paused={paused} className={active ? "fl3 go3" : "fl3"} aria-label="The shop in one book">
       <div className="fp">
+        <div className="flight-tools">
+          <a href="#class">Browse now ↓</a>
+          <button type="button" onClick={togglePaused} aria-pressed={paused}>{paused ? "Resume animation" : "Pause animation"}</button>
+        </div>
         <div className="fc fc1" id="fc1"><div className="in mx-auto max-w-[1320px] text-center"><ImportedHeroHeading flying /></div></div>
         <canvas aria-hidden="true" />
         <div className="fc fc2"><h2>and the whole shop flies out</h2></div>
         <div className="fc fc3" aria-hidden="true" />
         <span className="ft" hidden />
+        <output data-flight-stats="" hidden className="flight-stats">Measuring animation…</output>
       </div>
     </section>
     </>
@@ -419,7 +336,7 @@ function ImportedSectionWalkTheShelves() {
   );
 }
 
-function ImportedSectionFromNewTaxiPark() {
+function DeliverySection() {
   return (
     <section className="mp sec bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n)">
       <div className="in items-center gap-[clamp(20px,5vw,70px)] mx-auto max-w-[1320px]">
@@ -469,7 +386,7 @@ function ImportedSectionFromNewTaxiPark() {
   );
 }
 
-function ImportedFooterClosedForTheNight() {
+function BookshopFooter() {
   return (
     <footer className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n)">
       <div className="sh2 bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--y) overflow-clip pt-[46px]" aria-hidden="true">
