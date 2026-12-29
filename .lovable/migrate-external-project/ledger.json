@@ -1,0 +1,58 @@
+[
+  {
+    "capability": "Storefront pages and navigation",
+    "source": "src/routes",
+    "outcome": "Preserve all source routes and styling",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "Public catalogue",
+    "source": "public/catalogue-data",
+    "outcome": "Preserve 29,450 bundled catalogue items and browser-loaded shards",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "Media and brand assets",
+    "source": "public/site-assets and src/assets",
+    "outcome": "Bundled brand, local images, and fonts imported. Regular shelf works. Cross-project animation texture returns 404; some ugandabookshop.com covers return 403.",
+    "status": "partial",
+    "next_action": "Upload original winners-book-cover-atlas.webp for 3D motion; supply owned cover images for third-party URLs returning 403."
+  },
+  {
+    "capability": "Database and auth",
+    "source": "Source call-site inspection",
+    "outcome": "No app database, account screen, or database calls; unused platform integration scaffold excluded",
+    "status": "not_applicable",
+    "next_action": null
+  },
+  {
+    "capability": "Payments and enquiries",
+    "source": "Product and WhatsApp links",
+    "outcome": "Preserve source WhatsApp ordering links; no payment processing implemented in source",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "Public endpoints, schedules, secrets, and providers",
+    "source": "Source route and import inspection",
+    "outcome": "No active service endpoints or scheduled jobs detected",
+    "status": "not_applicable",
+    "next_action": null
+  },
+  {
+    "capability": "Verification",
+    "source": "Preview checks at 1280x1800 and 360x643, platform typecheck, vitest",
+    "outcome": "All routes load; shelf, FAQ, department navigation, search, sort, pagination, quantity, enquiry destination, and book-not-found verified. 17 tests passed. Footer CSS scope and product grid repaired. Legacy Arrow Register links redirect to functional detail.",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "Publish and cutover",
+    "source": "Current project is unpublished",
+    "outcome": "Code imported into preview; no external service callers detected. No publish performed.",
+    "status": "pending",
+    "next_action": "User publishes when ready."
+  }
+]

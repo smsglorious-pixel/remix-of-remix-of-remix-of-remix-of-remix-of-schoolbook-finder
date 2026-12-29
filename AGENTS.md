@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Source import architecture
+- Preserve the imported page markup in its TanStack route files and the public catalogue shards outside server code; this maintains the source experience without loading the catalogue into server memory.
+- Keep target framework versions and platform runtime files; unused source platform integration scaffolding is not an application dependency.
