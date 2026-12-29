@@ -10,6 +10,7 @@
 
 # Current changes
 
+- [ ] Match the source site's animation timing and tune the flying books for smoother rendering; verify handoff and motion safeguards.
 - [x] Move Fresh Readers from the homepage into Stories and novels.
 - [x] Rename navigation links to O' Level and A' Level and verify both layouts.
 
