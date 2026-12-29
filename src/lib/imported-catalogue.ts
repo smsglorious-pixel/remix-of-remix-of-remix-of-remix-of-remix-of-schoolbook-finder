@@ -24,8 +24,8 @@ export const catalogueSearch = z.object({
 export type CatalogueSearch = z.infer<typeof catalogueSearch>;
 
 export const departmentNames: Record<string, string> = {
-  nursery: "Nursery", primary: "Primary", secondary: "Secondary, O level",
-  alevel: "A level", university: "University and law", stories: "Stories and novels",
+  nursery: "Nursery", primary: "Primary", secondary: "O' Level",
+  alevel: "A' Level", university: "University and law", stories: "Stories and novels",
   reference: "Dictionaries and atlases", stationery: "Stationery and more",
   faith: "Bibles and faith", more: "More finds",
 };

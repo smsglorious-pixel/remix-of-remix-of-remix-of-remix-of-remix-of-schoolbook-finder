@@ -29,8 +29,8 @@ function Index() {
           <div className="in gap-[4px] mx-auto max-w-[1320px] overflow-x-auto [scrollbar-width:none]">
             <a className="flex-none font-medium" href="/shop/nursery">Nursery</a>
             <a className="flex-none font-medium" href="/shop/primary">Primary</a>
-            <a className="flex-none font-medium" href="/shop/secondary">Secondary, O level</a>
-            <a className="flex-none font-medium" href="/shop/alevel">A level</a>
+            <a className="flex-none font-medium" href="/shop/secondary">O' Level</a>
+            <a className="flex-none font-medium" href="/shop/alevel">A' Level</a>
             <a className="flex-none font-medium" href="/shop/university">University and law</a>
             <a className="flex-none font-medium" href="/shop/stories">Stories and novels</a>
             <a className="flex-none font-medium" href="/shop/reference">Dictionaries and atlases</a>
@@ -44,12 +44,6 @@ function Index() {
         <ImportedArticleWhyAcademicBookshopsIn />
       </main>
       <ImportedFooterClosedForTheNight />
-      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-          <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
-        </svg>
-        <span>Ask on WhatsApp</span>
-      </a>
       <div className="h-px overflow-hidden absolute w-px [clip-path:inset(50%)]" id="say" role="status" aria-live="polite" />
     </>
   );
@@ -182,15 +176,9 @@ function ImportedFooterClosedForTheNight() {
       <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) [box-shadow:rgb(122,114,240)_0px_-6px_inset] h-[26px] relative z-1" />
       <div className="in ft gap-y-[36px] gap-x-[clamp(24px,4vw,64px)] mx-auto max-w-[1320px]">
         <div>
-          <h2 id="now">Closed for the night</h2>
-          <p style={{ marginTop: "12px" }} id="nowp"><span className="dot bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--c) h-[14px] mr-[8px] w-[14px]" style={{ "--c": "#FFB8D2" } as CSSProperties} />Open again at 10 am tomorrow. Leave your list on WhatsApp.</p>
-          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href="https://wa.me/256701575379">WhatsApp 0701 575 379</a>
-          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href="tel:+256772575379">Call 0772 575 379</a>
-        </div>
-        <div>
           <h3 className="text-[18px]">Find the shop</h3>
-          <p>Shop 692, Ground Floor<br />Freeman Hyper Supermarket<br />New Taxi Park, Namirembe Road<br />Downtown Kampala, Uganda</p>
-          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href={"https://www.google.com/maps/search/?api=1&query=Winners+Bookshop+Freeman+Hyper+Supermarket+Kampala"}>Open the map</a>
+          <p>Golden Years House<br />Shop 692, Ground Floor<br />Kanyanya, Kitara</p>
+          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href={"https://maps.app.goo.gl/ob9jN8dMyBq1ET7j6"}>Open the map</a>
         </div>
         <div>
           <h3 className="text-[18px]">Opening hours</h3>

@@ -130,17 +130,11 @@ function Index() {
           </details>
           <details>
             <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Can I collect from the shop?</summary>
-            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Yes. We are at Shop 692, Ground Floor, Freeman Hyper Supermarket, New Taxi Park, downtown Kampala.</p>
+            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Yes. We are at Golden Years House, Shop 692, Ground Floor, Kanyanya, Kitara.</p>
           </details>
         </section>
       </main>
       <ImportedFooterClosedForTheNight />
-      <a className="btn wa [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] z-25 [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-          <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
-        </svg>
-        <span>Ask on WhatsApp</span>
-      </a>
       <div className="sr overflow-hidden w-px [clip-path:inset(50%)]" id="say" role="status" aria-live="polite" />
     </>
   );
@@ -365,14 +359,14 @@ function ImportedSectionWalkTheShelves() {
           </i>
         </Link>
         <Link className="flex-col overflow-hidden" style={{ "--c": "#E3173E", "--t": "#fff" } as CSSProperties} to="/shop/secondary" search={{ page: 1 }}>
-          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Secondary, O level</b>
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">O' Level</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">S1 to S4 and UCE. {catalogueManifest.collections["department/secondary"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
         </Link>
         <Link className="flex-col overflow-hidden" style={{ "--c": "#0B1F4B", "--t": "#fff" } as CSSProperties} to="/shop/alevel" search={{ page: 1 }}>
-          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">A level</b>
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">A' Level</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">S5, S6 and UACE. {catalogueManifest.collections["department/alevel"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
@@ -430,19 +424,18 @@ function ImportedSectionFromNewTaxiPark() {
     <section className="mp sec bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n)">
       <div className="in items-center gap-[clamp(20px,5vw,70px)] mx-auto max-w-[1320px]">
         <div>
-          <h2>From New Taxi Park to your door</h2>
-          <p style={{ fontSize: "18px", maxWidth: "42ch" }}>UGX 5,000 delivery, and free once your bag reaches UGX 250,000. Checkout covers Uganda, Kenya, Tanzania, Rwanda and Burundi.</p>
+          <h2>From Fresh Teacher’s Bookshop to your doorstep.</h2>
           <p style={{ maxWidth: "42ch" }}>Further away? Send your list and we will quote shipping before you pay.</p>
           <a className="btn w" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20quote%20shipping%20to%3A%20">Ask for a shipping quote</a>
         </div>
-        <svg className="h-auto overflow-visible w-full" viewBox="0 0 660 480" role="img" aria-label="Routes from Kampala to Nairobi, Dar es Salaam, Kigali and Bujumbura">
+        <svg className="h-auto overflow-visible w-full" viewBox="0 0 660 480" role="img" aria-label="Routes from Kampala to Mbale, Gulu, Masaka and Fortportal">
           <g>
             <path className="rt fill-none" d="M253.30370370370363,97.52380952380953 Q367.847619047619 43.7316402116402 448.02962962962965,166.24761904761905" />
             <circle r="8" fill="#FFB8D2">
               <animateMotion {...({ dur: "3.4s", repeatCount: "indefinite", path: "M253.30370370370363,97.52380952380953 Q367.847619047619 43.7316402116402 448.02962962962965,166.24761904761905" } as any)} />
             </circle>
             <circle cx="448.02962962962965" cy="166.24761904761905" r="9" fill="#fff" />
-            <text className="fill-white" x="462.02962962962965" y="172.24761904761905">Nairobi</text>
+            <text className="fill-white" x="462.02962962962965" y="172.24761904761905">Mbale</text>
           </g>
           <g>
             <path className="rt fill-none" d="M253.30370370370363,97.52380952380953 Q482.0603174603175 119.63703703703695 561.0074074074075,397.1428571428571" />
@@ -450,7 +443,7 @@ function ImportedSectionFromNewTaxiPark() {
               <animateMotion {...({ dur: "4s", repeatCount: "indefinite", path: "M253.30370370370363,97.52380952380953 Q482.0603174603175 119.63703703703695 561.0074074074075,397.1428571428571" } as any)} />
             </circle>
             <circle cx="561.0074074074075" cy="397.1428571428571" r="9" fill="#fff" />
-            <text className="fill-white" x="451.0074074074075" y="433.1428571428571">Dar es Salaam</text>
+            <text className="fill-white" x="451.0074074074075" y="433.1428571428571">Gulu</text>
           </g>
           <g>
             <path className="rt fill-none" d="M253.30370370370363,97.52380952380953 Q219.5322751322751 85.20761904761906 137.5703703703703,193.90476190476193" />
@@ -458,7 +451,7 @@ function ImportedSectionFromNewTaxiPark() {
               <animateMotion {...({ dur: "4.6s", repeatCount: "indefinite", path: "M253.30370370370363,97.52380952380953 Q219.5322751322751 85.20761904761906 137.5703703703703,193.90476190476193" } as any)} />
             </circle>
             <circle cx="137.5703703703703" cy="193.90476190476193" r="9" fill="#fff" />
-            <text className="fill-white" x="61.57037037037031" y="199.90476190476193">Kigali</text>
+            <text className="fill-white" x="61.57037037037031" y="199.90476190476193">Masaka</text>
           </g>
           <g>
             <path className="rt fill-none" d="M253.30370370370363,97.52380952380953 Q218.4391534391534 103.917671957672 105.4222222222222,253.82857142857145" />
@@ -466,7 +459,7 @@ function ImportedSectionFromNewTaxiPark() {
               <animateMotion {...({ dur: "5.199999999999999s", repeatCount: "indefinite", path: "M253.30370370370363,97.52380952380953 Q218.4391534391534 103.917671957672 105.4222222222222,253.82857142857145" } as any)} />
             </circle>
             <circle cx="105.4222222222222" cy="253.82857142857145" r="9" fill="#fff" />
-            <text className="fill-white" x="57.4222222222222" y="287.8285714285714">Bujumbura</text>
+            <text className="fill-white" x="57.4222222222222" y="287.8285714285714">Fortportal</text>
           </g>
           <circle cx="253.30370370370363" cy="97.52380952380953" r="17" fill="#E3173E" stroke="#fff" strokeWidth="5" />
           <text className="fill-white" style={{ fontSize: "28px" }} x="209.30370370370363" y="67.52380952380953">Kampala</text>
@@ -544,15 +537,9 @@ function ImportedFooterClosedForTheNight() {
       <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) [box-shadow:rgb(122,114,240)_0px_-6px_inset] h-[26px] relative z-1" />
       <div className="in ft gap-y-[36px] gap-x-[clamp(24px,4vw,64px)] mx-auto max-w-[1320px]">
         <div>
-          <h2 id="now">Closed for the night</h2>
-          <p style={{ marginTop: "12px" }} id="nowp"><span className="dot bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--c) h-[14px] mr-[8px] w-[14px]" style={{ "--c": "#FFB8D2" } as CSSProperties} />Open again at 10 am tomorrow. Leave your list on WhatsApp.</p>
-          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href="https://wa.me/256701575379">WhatsApp 0701 575 379</a>
-          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href="tel:+256772575379">Call 0772 575 379</a>
-        </div>
-        <div>
           <h3 className="text-[18px]">Find the shop</h3>
-          <p>Shop 692, Ground Floor<br />Freeman Hyper Supermarket<br />New Taxi Park, Namirembe Road<br />Downtown Kampala, Uganda</p>
-          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href={"https://www.google.com/maps/search/?api=1&query=Winners+Bookshop+Freeman+Hyper+Supermarket+Kampala"}>Open the map</a>
+          <p>Golden Years House<br />Shop 692, Ground Floor<br />Kanyanya, Kitara</p>
+          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href={"https://maps.app.goo.gl/ob9jN8dMyBq1ET7j6"}>Open the map</a>
         </div>
         <div>
           <h3 className="text-[18px]">Opening hours</h3>

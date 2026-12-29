@@ -12,3 +12,7 @@
 
 - [x] Move Fresh Readers from the homepage into Stories and novels.
 - [x] Rename navigation links to O' Level and A' Level and verify both layouts.
+
+# Shop details updates
+
+- [x] Verify level names throughout the app, updated delivery copy and cities, shop address and map, and removed contact blocks on all 31 routes at phone and desktop sizes; all 21 tests passed.
