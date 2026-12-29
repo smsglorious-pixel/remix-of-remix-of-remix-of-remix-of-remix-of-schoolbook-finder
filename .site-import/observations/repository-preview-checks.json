@@ -1,0 +1,332 @@
+[
+  {
+    "layout": 1280,
+    "section": "Which class are you buying for?",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "section": "Walk the shelves",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "section": "From New Taxi Park to your door",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "section": "Before you ask",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "controls": "shelf, FAQ, departments, pagination, search, sort, product, quantity, WhatsApp destination",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/about",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/blog",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/help",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/list",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/discover-the-role-of-academic-bookstores-in-kampala",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/discover-the-top-bookshops-kampala-has-to-offer",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/discover-top-academic-bookshops-in-kampala",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/discovering-the-best-local-bookshops-in-kampala",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/guide-to-buying-school-supplies-in-uganda",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/top-tips-for-school-stationery-purchasing-tips-in-uganda",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/why-academic-bookshops-in-kampala-stand-out",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/post/winners-bookshop-is-now-online-and-here-to-stay",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/privacy-policy",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/product-page/arrow-register",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shipping-returns",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/alevel",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/faith",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/more",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/nursery",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/primary",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/reference",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/secondary",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/stationery",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/stories",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/shop/university",
+    "status": "passed"
+  },
+  {
+    "layout": 1280,
+    "route": "/terms-conditions",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "section": "Which class are you buying for?",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "section": "Walk the shelves",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "section": "From New Taxi Park to your door",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "section": "Before you ask",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "controls": "shelf, FAQ, departments, pagination, search, sort, product, quantity, WhatsApp destination",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/about",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/blog",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/help",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/list",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/discover-the-role-of-academic-bookstores-in-kampala",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/discover-the-top-bookshops-kampala-has-to-offer",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/discover-top-academic-bookshops-in-kampala",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/discovering-the-best-local-bookshops-in-kampala",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/find-quality-school-stationery-in-uganda-school-stationery-shopping-tips",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/guide-to-buying-school-supplies-in-uganda",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/top-bookshops-in-kampala-your-guide-to-local-literary-treasures",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/top-tips-for-school-stationery-purchasing-tips-in-uganda",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/why-academic-bookshops-in-kampala-stand-out",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/post/winners-bookshop-is-now-online-and-here-to-stay",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/privacy-policy",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/product-page/arrow-register",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shipping-returns",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/alevel",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/faith",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/more",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/nursery",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/primary",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/reference",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/secondary",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/stationery",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/stories",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/shop/university",
+    "status": "passed"
+  },
+  {
+    "layout": 360,
+    "route": "/terms-conditions",
+    "status": "passed"
+  }
+]
