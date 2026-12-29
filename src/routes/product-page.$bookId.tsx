@@ -68,7 +68,7 @@ function Index() {
         </nav>
       </header>
       <main id="main">
-        <article className="in mx-auto max-w-[1320px] px-(--in) py-[48px] grid gap-[32px] md:grid-cols-2">
+        <article className="in imported-book-detail mx-auto max-w-[1320px] px-(--in) py-[48px] gap-[32px]">
           <div className="flex items-center justify-center" style={{ minHeight: "320px", maxHeight: "520px", background: book.thumbnail ? "white" : jacket.background, color: jacket.text }}>
             {book.thumbnail ? <img src={book.thumbnail} alt={book.title} width={360} height={480} fetchPriority="high" decoding="async" className="max-h-[480px] max-w-full object-contain" /> : <span className="p-[32px] text-[32px] font-extrabold">{book.title}</span>}
           </div>

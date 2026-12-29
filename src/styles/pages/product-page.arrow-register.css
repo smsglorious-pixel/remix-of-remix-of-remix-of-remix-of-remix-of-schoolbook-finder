@@ -364,3 +364,8 @@ dd { margin: 0px; font-weight: 600; }
   }
 }
 
+
+/* Keep dynamic product details separate from the source catalogue .grid selector. */
+.imported-book-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 48px; }
+.imported-book-detail > div { min-width: 0; }
+@media (min-width: 768px) { .imported-book-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
